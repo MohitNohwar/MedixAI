@@ -1,16 +1,98 @@
-# React + Vite
+# Client (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend for MEDIX_AI healthcare workflow platform.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- Vite
+- React Router
+- Axios
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+cd Client
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Build:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run build
+```
+
+Preview build:
+
+```bash
+npm run preview
+```
+
+## Backend Dependency
+
+API base URL is configured in `src/api/axios.js`:
+
+- `http://localhost:5000/api`
+
+Start backend first to use authenticated and data-driven pages.
+
+## Auth and Session
+
+- Token stored in `localStorage` key: `token`
+- Auth context in `src/context/AuthContext.jsx`
+- Protected routing via:
+	- `src/routes/ProtectedRoute.jsx`
+	- `src/routes/RoleRoute.jsx`
+
+## App Routes (Current)
+
+- `/login`
+- `/unauthorized`
+- `/admin/dashboard` (admin)
+- `/doctor/dashboard` (doctor)
+- `/doctor/review-queue` (doctor)
+- `/nurse/dashboard` (nurse)
+- `/patients` (nurse)
+- `/patients/add` (nurse)
+- `/patients/:id` (nurse)
+- `/patients/:patientId/scribe` (nurse)
+- `/patients/:patientId/scribe/:scribeId` (nurse or doctor view path)
+- `/patients/:patientId/digitization` (nurse)
+- `/patients/:patientId/digitization/:digitizationId` (nurse or doctor view path)
+- `/patients/:patientId/consultations`
+
+## Key Feature Modules
+
+- Auth API: `src/api/authApi.js`
+- Admin API: `src/api/adminApi.js`
+- Patient API: `src/api/patientApi.js`
+- Consultation API: `src/api/consultationApi.js`
+- Scribe API: `src/api/scribeApi.js`
+- Digitization API: `src/api/digitizationApi.js`
+
+## Scribe and Digitization Status Flow
+
+The frontend expects these statuses:
+
+- `draft` -> record created
+- `sent` -> sent to doctor
+- `reviewed` -> doctor reviewed
+
+Doctor dashboard and review queue pull assigned scribe/digitization records from:
+
+- `GET /api/scribe/doctor/assigned`
+- `GET /api/digitization/doctor/assigned`
+
+## UI Behavior Notes
+
+- Patient details nurse actions currently include Scribe and Digitization.
+- Consultation action button is not shown in patient details, but consultation route/API still exists.
+
+## Folder Highlights
+
+- `src/pages/auth` login
+- `src/pages/admin` admin dashboard
+- `src/pages/doctor` doctor dashboard + review queue
+- `src/pages/nurse` nurse dashboard + scribe + digitization
+- `src/pages/shared` patients and patient details
