@@ -1,0 +1,71 @@
+.container {
+  display: grid;
+  gap: 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.2rem;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(130deg, rgba(69, 114, 162, 0.14), transparent 52%), var(--surface-glass);
+  box-shadow: var(--shadow-soft);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-glass);
+}
+
+.searchInput {
+  width: min(500px, 100%);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--text-1);
+  padding: 0.72rem 0.85rem;
+  outline: none;
+}
+
+.searchInput:focus {
+  border-color: color-mix(in srgb, var(--brand), transparent 42%);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand), transparent 78%);
+}
+
+.detailsLink {
+  text-decoration: none;
+  color: var(--brand-strong);
+  font-weight: 700;
+}
+
+.detailsLink:hover {
+  text-decoration: underline;
+}
+
+.emptyState,
+.loadingPanel {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-glass);
+  padding: 1.2rem;
+}
+
+.loadingPanel {
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .header {
+    flex-direction: column;
+  }
+}

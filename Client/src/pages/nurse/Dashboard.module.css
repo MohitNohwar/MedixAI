@@ -1,0 +1,122 @@
+.dashboard {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.4rem;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(125deg, rgba(70, 111, 157, 0.12), transparent 52%), var(--surface-glass);
+  box-shadow: var(--shadow-soft);
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.subTitle {
+  margin-top: 0.45rem;
+}
+
+.logoutButton {
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 0.95rem;
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(135deg, #c36a7f, #b2556a);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.logoutButton:hover {
+  transform: translateY(-1px);
+}
+
+.metaGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metaCard {
+  padding: 1rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-glass);
+}
+
+.metaLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.metaValue {
+  color: var(--text-1);
+  font-weight: 700;
+}
+
+.actionsGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.actionCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: inherit;
+  padding: 1.2rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.actionCard h2 {
+  font-size: 1.12rem;
+  margin-bottom: 0.35rem;
+}
+
+.actionCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-strong);
+}
+
+.actionCta {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand), transparent 84%);
+  color: var(--brand-strong);
+  font-weight: 700;
+  padding: 0.38rem 0.72rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+  .metaGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .actionsGrid {
+    grid-template-columns: 1fr;
+  }
+}

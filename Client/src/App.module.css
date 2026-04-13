@@ -1,0 +1,22 @@
+.app {
+  min-height: 100vh;
+  position: relative;
+}
+
+.header {
+  position: fixed;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 60;
+}
+
+.mainContent {
+  min-height: 100vh;
+}
+
+@media (max-width: 640px) {
+  .header {
+    top: 0.65rem;
+    right: 0.65rem;
+  }
+}

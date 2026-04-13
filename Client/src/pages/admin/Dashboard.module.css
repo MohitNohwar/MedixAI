@@ -1,0 +1,61 @@
+.dashboard {
+  display: grid;
+  gap: 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.4rem;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(140deg, rgba(83, 129, 181, 0.18), transparent 55%), var(--surface-glass);
+  box-shadow: var(--shadow-soft);
+}
+
+.eyebrow {
+  font-size: 0.77rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.logoutButton {
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 0.95rem;
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(135deg, #c36a7f, #b2556a);
+  cursor: pointer;
+}
+
+.sectionCard {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-glass);
+  box-shadow: var(--shadow-soft);
+  padding: 1.15rem;
+}
+
+.helperLine {
+  margin-bottom: 0.85rem;
+}
+
+.formGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 980px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}
