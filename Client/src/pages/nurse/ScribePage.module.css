@@ -1,0 +1,244 @@
+.scribePage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  font-family: 'Roboto', sans-serif;
+  background-color: #f4f7f9;
+  min-height: 100vh;
+}
+
+.scribeContainer {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.scribeHeader {
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.scribeHeader h1 {
+  font-size: 2.5rem;
+  color: #1a73e8;
+  margin: 0;
+}
+
+.patientInfo {
+  margin-top: 0.5rem;
+}
+
+.patientInfo h2 {
+  font-size: 1.5rem;
+  margin: 0;
+  color: #333;
+}
+
+.patientInfo p {
+  color: #666;
+  margin: 0.25rem 0 0;
+}
+
+.scribeSection {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  background-color: #fafafa;
+}
+
+.scribeSection h3 {
+  font-size: 1.5rem;
+  color: #1a73e8;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+}
+
+.errorMessage {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.hint {
+  color: #6c757d;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.recordingControls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.btnPrimary {
+  background-color: #1a73e8;
+  color: white;
+}
+
+.btnPrimary:hover {
+  background-color: #155ab6;
+}
+
+.btnPrimary:disabled {
+  background-color: #a0c3ed;
+  cursor: not-allowed;
+}
+
+.btnDanger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btnDanger:hover {
+  background-color: #c82333;
+}
+
+.btnSuccess {
+  background-color: #28a745;
+  color: white;
+}
+
+.btnSuccess:hover {
+  background-color: #218838;
+}
+
+.btnSecondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btnSecondary:hover {
+  background-color: #5a6268;
+}
+
+.recordingIndicator {
+  color: #dc3545;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.divider {
+  text-align: center;
+  margin: 1.5rem 0;
+  color: #6c757d;
+  font-weight: bold;
+}
+
+.fileUpload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fileUpload label {
+  font-weight: 500;
+  color: #333;
+  background-color: #e9ecef;
+  padding: 0.5rem 1rem;
+  border-radius: 15px;
+}
+
+.transcriptContent {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  min-height: 100px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.soapNotes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.soapItem {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+}
+
+.soapItem h4 {
+  color: #1a73e8;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.soapItem p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.processingIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.spinner {
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border-left-color: #1a73e8;
+  animation: spin 1s ease infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.scribeActions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.statusSent {
+  color: #28a745;
+  font-weight: bold;
+  font-size: 1.2rem;
+}

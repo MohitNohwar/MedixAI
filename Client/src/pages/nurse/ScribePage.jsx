@@ -8,7 +8,7 @@ import {
   sendScribeToDoctor
 } from '../../api/scribeApi';
 import { getPatientById } from '../../api/patientApi';
-import styles from '../pages.module.css';
+import styles from './ScribePage.module.css';
 
 
 const ScribePage = () => {
@@ -218,28 +218,28 @@ const ScribePage = () => {
   const isSent = scribeRecord.status === 'sent';
 
   return (
-    <div className="scribe-page">
-      <div className="scribe-header">
-        <h1>Clinical Scribe</h1>
-        <div className="patient-info">
-          <h2>{patient.fullName}</h2>
-          <p>Patient ID: {patient._id}</p>
+    <div className={styles.scribePage}>
+      <div className={styles.scribeContainer}>
+        <div className={styles.scribeHeader}>
+          <h1>Clinical Scribe</h1>
+          <div className={styles.patientInfo}>
+            <h2>{patient.fullName}</h2>
+            <p>Patient ID: {patient._id}</p>
+          </div>
         </div>
-      </div>
 
-      <div className="scribe-container">
-        {error && <div className="error-message">{error}</div>}
+        {error && <div className={styles.errorMessage}>{error}</div>}
 
         {/* Recording Section */}
-        <section className="scribe-section">
+        <section className={styles.scribeSection}>
           <h3>Record Conversation</h3>
           {!isSpeechSupported && (
-            <p className="hint">Real-time transcript is not supported in this browser. Audio upload/transcription will be used.</p>
+            <p className={styles.hint}>Real-time transcript is not supported in this browser. Audio upload/transcription will be used.</p>
           )}
-          <div className="recording-controls">
+          <div className={styles.recordingControls}>
             {!isRecording ? (
               <button
-                className="btn btn-primary btn-lg"
+                className={`${styles.btn} ${styles.btnPrimary}`}
                 onClick={startRecording}
                 disabled={isProcessing}
               >
@@ -247,24 +247,24 @@ const ScribePage = () => {
               </button>
             ) : (
               <button
-                className="btn btn-danger btn-lg"
+                className={`${styles.btn} ${styles.btnDanger}`}
                 onClick={stopRecording}
               >
                 ⏹️ Stop Recording
               </button>
             )}
-            {isRecording && <span className="recording-indicator">● Recording...</span>}
+            {isRecording && <span className={styles.recordingIndicator}>● Recording...</span>}
           </div>
 
           {isRecording && isSpeechSupported && (
-            <div className="transcript-content" style={{ marginTop: '1rem' }}>
+            <div className={styles.transcriptContent} style={{ marginTop: '1rem' }}>
               {liveTranscript || 'Listening and transcribing in real time...'}
             </div>
           )}
 
-          <div className="divider">or</div>
+          <div className={styles.divider}>or</div>
 
-          <div className="file-upload">
+          <div className={styles.fileUpload}>
             <label>Upload Audio File</label>
             <input
               type="file"
@@ -277,9 +277,9 @@ const ScribePage = () => {
 
         {/* Transcript Section */}
         {scribeRecord.transcript && (
-          <section className="scribe-section">
+          <section className={styles.scribeSection}>
             <h3>Transcript</h3>
-            <div className="transcript-content">
+            <div className={styles.transcriptContent}>
               {scribeRecord.transcript}
             </div>
           </section>
@@ -287,22 +287,22 @@ const ScribePage = () => {
 
         {/* SOAP Notes Section */}
         {canProcess && (
-          <section className="scribe-section">
+          <section className={styles.scribeSection}>
             <h3>SOAP Notes</h3>
-            <div className="soap-notes">
-              <div className="soap-item">
+            <div className={styles.soapNotes}>
+              <div className={styles.soapItem}>
                 <h4>Subjective:</h4>
                 <p>{scribeRecord.soapNotes.subjective}</p>
               </div>
-              <div className="soap-item">
+              <div className={styles.soapItem}>
                 <h4>Objective:</h4>
                 <p>{scribeRecord.soapNotes.objective}</p>
               </div>
-              <div className="soap-item">
+              <div className={styles.soapItem}>
                 <h4>Assessment:</h4>
                 <p>{scribeRecord.soapNotes.assessment}</p>
               </div>
-              <div className="soap-item">
+              <div className={styles.soapItem}>
                 <h4>Plan:</h4>
                 <p>{scribeRecord.soapNotes.plan}</p>
               </div>
@@ -312,29 +312,29 @@ const ScribePage = () => {
 
         {/* Processing Indicator */}
         {isProcessing && (
-          <div className="processing-indicator">
-            <div className="spinner"></div>
+          <div className={styles.processingIndicator}>
+            <div className={styles.spinner}></div>
             <p>{processingStep || 'Processing...'}</p>
           </div>
         )}
 
         {/* Action Buttons */}
-        <section className="scribe-actions">
+        <section className={styles.scribeActions}>
           {!isSent && canProcess ? (
             <button
-              className="btn btn-success"
+              className={`${styles.btn} ${styles.btnSuccess}`}
               onClick={handleSendToDoctor}
               disabled={isProcessing}
             >
               Send to Doctor
             </button>
           ) : isSent ? (
-            <div className="status-sent">✓ Sent to Doctor</div>
+            <div className={styles.statusSent}>✓ Sent to Doctor</div>
           ) : (
-            <p className="hint">Complete recording and review before sending</p>
+            <p className={styles.hint}>Complete recording and review before sending</p>
           )}
           <button
-            className="btn btn-secondary"
+            className={`${styles.btn} ${styles.btnSecondary}`}
             onClick={() => navigate(`/patients/${patientId}`)}
           >
             Back to Patient
