@@ -14,6 +14,7 @@ const Login = () => {
     password: "",
   });
 
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -55,11 +56,11 @@ const Login = () => {
     <div className={styles.page}>
       <div className={styles.content}>
         <section className={styles.brandPanel}>
-          <p className={styles.kicker}>Healthcare Workflow Platform</p>
+          <p className={styles.kicker}>Clinical AI Workspace</p>
           <h1>MediX AI</h1>
           <p className={styles.lead}>
-            Securely manage consultations, scribe records, and digitized documents
-            in one modern clinical workspace.
+            Securely manage consultations, AI scribe records, and digitized
+            clinical documents in one modern healthcare workspace.
           </p>
           <div className={styles.metricRow}>
             <article className={styles.metricCard}>
@@ -75,12 +76,15 @@ const Login = () => {
 
         <section className={styles.loginCard}>
           <h2>Sign In</h2>
-          <p className={styles.helperText}>Welcome back. Enter your credentials to continue.</p>
+          <p className={styles.helperText}>
+            Welcome back. Enter your credentials to continue.
+          </p>
 
           <form onSubmit={handleSubmit} className={styles.loginForm}>
             <div className={styles.formGroup}>
-              <label>Email</label>
+              <label htmlFor="email">Email</label>
               <input
+                id="email"
                 type="email"
                 name="email"
                 value={formData.email}
@@ -92,16 +96,27 @@ const Login = () => {
             </div>
 
             <div className={styles.formGroup}>
-              <label>Password</label>
-              <input
-                type="password"
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
-                placeholder="Enter password"
-                className={styles.input}
-                required
-              />
+              <label htmlFor="password">Password</label>
+              <div className={styles.passwordWrap}>
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  placeholder="Enter password"
+                  className={styles.input}
+                  required
+                />
+                <button
+                  type="button"
+                  className={styles.togglePassword}
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? "Hide" : "Show"}
+                </button>
+              </div>
             </div>
 
             {error && <p className={styles.error}>{error}</p>}
@@ -114,6 +129,10 @@ const Login = () => {
               {submitting ? "Logging in..." : "Login to Dashboard"}
             </button>
           </form>
+
+          <p className={styles.trustNote}>
+            Encrypted clinical session &bull; Role-based access control
+          </p>
         </section>
       </div>
     </div>
