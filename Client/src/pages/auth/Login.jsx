@@ -53,14 +53,8 @@ const Login = () => {
 
   return (
     <div className={styles.page}>
-      <div className={styles.card}>
-        <div className={styles.header}>
-          <span className={styles.brand}>MediX AI</span>
-          <h1>Sign in</h1>
-          <p className={styles.subtitle}>
-            Access your clinical workspace
-          </p>
-        </div>
+      <div className={styles.container}>
+        <h1 className={styles.title}>MediX AI</h1>
 
         <form onSubmit={handleSubmit} className={styles.form}>
           <div className={styles.field}>
@@ -111,10 +105,6 @@ const Login = () => {
             {submitting ? "Signing in..." : "Sign in"}
           </button>
         </form>
-
-        <p className={styles.trustNote}>
-          Encrypted clinical session &bull; Role-based access
-        </p>
       </div>
     </div>
   );
