@@ -6,12 +6,8 @@
 }
 
 .card {
-  width: min(420px, 100%);
-  padding: 2.25rem 2rem;
-  border-radius: 20px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: var(--shadow-soft);
+  width: min(380px, 100%);
+  padding: 1rem 0;
 }
 
 .header {
@@ -62,7 +58,7 @@
   width: 100%;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: var(--surface-soft);
+  background: var(--surface);
   color: var(--text-1);
   padding: 0.72rem 0.85rem;
   outline: none;
