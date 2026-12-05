@@ -1,5 +1,7 @@
 # MEDIX_AI
 
+**Live Demo:** [https://medix-ai-snowy.vercel.app/](https://medix-ai-snowy.vercel.app/)
+
 MediX AI is a MERN healthcare workflow platform for role-based clinical operations.
 
 It currently includes:
