@@ -54,7 +54,19 @@ const Login = () => {
   return (
     <div className={styles.page}>
       <div className={styles.container}>
-        <h1 className={styles.title}>MediX AI</h1>
+        <div className={styles.header}>
+          <h1 className={styles.title}>MediX AI</h1>
+          <p className={styles.description}>
+            AI-powered clinical workspace for nurses, doctors, and
+            admins—streamlining patient intake, SOAP scribe notes, and document
+            digitization.
+          </p>
+          <div className={styles.pills}>
+            <span>AI Scribe</span>
+            <span>OCR Digitization</span>
+            <span>Doctor Review</span>
+          </div>
+        </div>
 
         <form onSubmit={handleSubmit} className={styles.form}>
           <div className={styles.field}>
