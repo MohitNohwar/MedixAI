@@ -1,4 +1,3 @@
-// Login.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useAuth from "../../hooks/useAuth";
@@ -40,7 +39,7 @@ const Login = () => {
       } else if (role === "nurse") {
         navigate("/nurse/dashboard");
       } else {
-        navigate("/");
+        navigate("/unauthorized");
       }
     } catch (error) {
       setError(
@@ -53,70 +52,114 @@ const Login = () => {
 
   return (
     <div className={styles.page}>
-      <div className={styles.container}>
-        <div className={styles.header}>
-          <h1 className={styles.title}>MediX AI</h1>
-          <p className={styles.description}>
-            AI-powered clinical workspace for nurses, doctors, and
-            admins—streamlining patient intake, SOAP scribe notes, and document
+      <div className={styles.card}>
+        {/* Left Medical Hero Panel */}
+        <div className={styles.brandPanel}>
+          <div className={styles.brandBadge}>
+            <span className={styles.pulseDot} aria-hidden="true" />
+            Clinical AI Platform
+          </div>
+
+          <h1 className={styles.brandTitle}>MediX AI</h1>
+          <p className={styles.brandDesc}>
+            AI-powered clinical workspace for nurses, doctors, and admins—
+            streamlining patient intake, SOAP scribe notes, and document
             digitization.
           </p>
-          <div className={styles.pills}>
-            <span>AI Scribe</span>
-            <span>OCR Digitization</span>
-            <span>Doctor Review</span>
-          </div>
+
+          <ul className={styles.featureList}>
+            <li>
+              <span className={styles.featureIcon} aria-hidden="true">🩺</span>
+              <div>
+                <strong>AI Scribe</strong>
+                <span>Automated structured SOAP notes</span>
+              </div>
+            </li>
+            <li>
+              <span className={styles.featureIcon} aria-hidden="true">📄</span>
+              <div>
+                <strong>OCR Digitization</strong>
+                <span>Instant medical record scanning</span>
+              </div>
+            </li>
+            <li>
+              <span className={styles.featureIcon} aria-hidden="true">✅</span>
+              <div>
+                <strong>Doctor Review</strong>
+                <span>Fast clinical approval workflow</span>
+              </div>
+            </li>
+          </ul>
         </div>
 
-        <form onSubmit={handleSubmit} className={styles.form}>
-          <div className={styles.field}>
-            <label htmlFor="email">Email</label>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="you@hospital.com"
-              className={styles.input}
-              required
-            />
+        {/* Right Login Form Panel */}
+        <div className={styles.formPanel}>
+          <div className={styles.formHeader}>
+            <h2>Welcome back</h2>
+            <p>Sign in to access your clinical workspace</p>
           </div>
 
-          <div className={styles.field}>
-            <label htmlFor="password">Password</label>
-            <div className={styles.passwordWrap}>
+          <form onSubmit={handleSubmit} className={styles.form}>
+            <div className={styles.field}>
+              <label htmlFor="email">Email</label>
               <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                name="password"
-                value={formData.password}
+                id="email"
+                type="email"
+                name="email"
+                value={formData.email}
                 onChange={handleChange}
-                placeholder="Enter password"
+                placeholder="you@hospital.com"
+                autoComplete="email"
+                autoFocus
                 className={styles.input}
                 required
               />
-              <button
-                type="button"
-                className={styles.togglePassword}
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
-                {showPassword ? "Hide" : "Show"}
-              </button>
             </div>
-          </div>
 
-          {error && <p className={styles.error}>{error}</p>}
+            <div className={styles.field}>
+              <label htmlFor="password">Password</label>
+              <div className={styles.passwordWrap}>
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  placeholder="Enter password"
+                  autoComplete="current-password"
+                  className={styles.input}
+                  required
+                />
+                <button
+                  type="button"
+                  className={styles.togglePassword}
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? "Hide" : "Show"}
+                </button>
+              </div>
+            </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className={styles.submitButton}
-          >
-            {submitting ? "Signing in..." : "Sign in"}
-          </button>
-        </form>
+            {error && (
+              <p className={styles.error} role="alert">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className={styles.submitButton}
+            >
+              {submitting ? "Signing in..." : "Sign in"}
+            </button>
+          </form>
+
+          <p className={styles.footerNote}>
+            Need access? Contact your hospital administrator.
+          </p>
+        </div>
       </div>
     </div>
   );
