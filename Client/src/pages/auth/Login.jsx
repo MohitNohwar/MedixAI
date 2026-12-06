@@ -116,21 +116,6 @@ const Login = () => {
                     </span>
                   </div>
                 </li>
-
-                <li className={styles.featureItem}>
-                  <span className={styles.featureIcon} aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                    </svg>
-                  </span>
-                  <div>
-                    <strong>Shift-Ready Dark UI:</strong>{" "}
-                    <span>
-                      Low-glare interface engineered for high-focus clinical
-                      environments.
-                    </span>
-                  </div>
-                </li>
               </ul>
             </div>
           </div>
