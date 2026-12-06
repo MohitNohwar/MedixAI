@@ -28,15 +28,14 @@ const Home = () => {
       <main className={styles.main}>
         {/* Hero Section */}
         <section className={styles.hero}>
-          <span className={styles.eyebrow}>Clinical AI &amp; Workflow Architecture</span>
+          <span className={styles.eyebrow}>Healthcare Clinical Workspace</span>
           <h1 className={styles.heroTitle}>
-            Structured clinical documentation and OCR digitization, built for medical teams.
+            Smarter Documentation. Faster Patient Care.
           </h1>
           <p className={styles.heroSubtitle}>
-            MediX AI is a role-based clinical support platform that converts bedside
-            audio consultations into structured SOAP notes and extracts actionable
-            data from scanned diagnostic reports—connecting nurses, doctors, and
-            administrators in one auditable workflow.
+            MediX AI helps doctors, nurses, and clinic staff spend less time on
+            paperwork and more time with patients—turning consultations into
+            organized clinical notes and summarizing medical reports in seconds.
           </p>
 
           <div className={styles.heroActions}>
@@ -44,115 +43,99 @@ const Home = () => {
               Login to Workspace
             </Link>
             <a href="#about" className={styles.secondaryCta}>
-              Read Technical Overview
+              Learn More
             </a>
           </div>
         </section>
 
-        {/* In-Depth Technical & About Section */}
+        {/* About Section */}
         <section id="about" className={styles.section}>
           <div className={styles.sectionHeader}>
-            <span className={styles.sectionTag}>About &amp; Architecture</span>
-            <h2>How MediX AI Works Under the Hood</h2>
+            <span className={styles.sectionTag}>About MediX AI</span>
+            <h2>How It Helps Your Care Team</h2>
             <p>
-              Designed around strict role separation, asynchronous document and
-              audio processing, and a deterministic review lifecycle from intake
-              to doctor sign-off.
+              Built for everyday clinical routines—helping your team capture
+              patient visits, organize medical documents, and stay aligned from
+              intake to review.
             </p>
           </div>
 
           <div className={styles.gridThree}>
             <article className={styles.card}>
               <span className={styles.cardIndex}>01</span>
-              <h3>Scribe AI Pipeline</h3>
+              <h3>Clinical Voice Scribe</h3>
               <p>
-                Nurses record or upload consultation audio linked to a patient
-                record. The backend processes the audio stream, produces a raw
-                transcript, and structures it into Subjective, Objective,
-                Assessment, and Plan (SOAP) sections using Gemini with fallback
-                handling.
+                Capture patient consultations naturally and convert spoken
+                conversations into clear, structured medical notes without
+                manual typing.
               </p>
             </article>
 
             <article className={styles.card}>
               <span className={styles.cardIndex}>02</span>
-              <h3>Smart OCR Digitization</h3>
+              <h3>Report Digitization</h3>
               <p>
-                Uploaded prescriptions, lab panels, and diagnostic scans are
-                ingested via Multer and processed with Tesseract OCR. Extracted
-                text is parsed into concise clinical summaries so doctors can
-                review key findings without reading raw scans line by line.
+                Upload lab reports, prescriptions, or diagnostic scans to
+                quickly pull out key findings and keep every patient record easy
+                to read.
               </p>
             </article>
 
             <article className={styles.card}>
               <span className={styles.cardIndex}>03</span>
-              <h3>Role-Based Access &amp; Review</h3>
+              <h3>Seamless Doctor Review</h3>
               <p>
-                JWT authentication and route guards isolate Nurse, Doctor, and
-                Admin capabilities. Nurses manage intake and drafts; records move
-                from <code>draft</code> to <code>sent</code> and appear in the
-                assigned doctor&apos;s Review Queue until marked{" "}
-                <code>reviewed</code>.
+                Nurses prepare notes and reports ahead of time so doctors can
+                review, verify, and finalize patient care in one place.
               </p>
             </article>
           </div>
         </section>
 
-        {/* Technical Stack & Workflow Details */}
+        {/* Care Roles Section */}
         <section className={styles.section}>
-          <div className={styles.splitSection}>
-            <div className={styles.detailBlock}>
-              <h3>System Stack</h3>
-              <ul className={styles.specList}>
-                <li>
-                  <strong>Frontend</strong>
-                  <span>React, React Router, Axios, CSS Modules, Vite</span>
-                </li>
-                <li>
-                  <strong>Backend API</strong>
-                  <span>Node.js, Express, REST endpoints, Multer file uploads</span>
-                </li>
-                <li>
-                  <strong>Database &amp; Auth</strong>
-                  <span>MongoDB, Mongoose schemas, JWT bearer tokens</span>
-                </li>
-                <li>
-                  <strong>AI &amp; OCR</strong>
-                  <span>Tesseract OCR engine, Gemini clinical summarization</span>
-                </li>
-              </ul>
-            </div>
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionTag}>Who It&apos;s For</span>
+            <h2>One Workspace for Every Role</h2>
+            <p>
+              Each team member gets a focused view tailored to their daily
+              responsibilities.
+            </p>
+          </div>
 
-            <div className={styles.detailBlock}>
-              <h3>Role Capabilities</h3>
-              <ul className={styles.specList}>
-                <li>
-                  <strong>Admin</strong>
-                  <span>Provision doctor/nurse accounts, assign nurse-doctor pairs</span>
-                </li>
-                <li>
-                  <strong>Nurse</strong>
-                  <span>Register patients, run Scribe &amp; Digitization, submit for review</span>
-                </li>
-                <li>
-                  <strong>Doctor</strong>
-                  <span>Monitor pending counts, inspect SOAP &amp; OCR outputs, approve records</span>
-                </li>
-                <li>
-                  <strong>Security</strong>
-                  <span>Protected client routes, role middleware, scoped API access</span>
-                </li>
-              </ul>
-            </div>
+          <div className={styles.gridThree}>
+            <article className={styles.card}>
+              <h3>For Nurses</h3>
+              <p>
+                Register patients, record consultation notes, upload medical
+                documents, and send completed summaries directly to the assigned
+                doctor.
+              </p>
+            </article>
+
+            <article className={styles.card}>
+              <h3>For Doctors</h3>
+              <p>
+                View incoming patient summaries and digitized reports in a clean
+                review queue, inspect key details, and sign off with confidence.
+              </p>
+            </article>
+
+            <article className={styles.card}>
+              <h3>For Administrators</h3>
+              <p>
+                Manage hospital staff accounts, connect nurses with doctors, and
+                keep clinic operations organized across departments.
+              </p>
+            </article>
           </div>
         </section>
 
         {/* Bottom CTA */}
         <section className={styles.ctaBanner}>
           <div>
-            <h2>Ready to access your clinical workspace?</h2>
-            <p>Sign in with your Admin, Doctor, or Nurse credentials.</p>
+            <h2>Ready to enter your workspace?</h2>
+            <p>Sign in with your clinic account to get started.</p>
           </div>
           <Link to="/login" className={styles.primaryCta}>
             Go to Login
@@ -161,7 +144,7 @@ const Home = () => {
       </main>
 
       <footer className={styles.footer}>
-        <span>MediX AI — Clinical Workflow &amp; Documentation Platform</span>
+        <span>MediX AI — Clinical Care &amp; Documentation Workspace</span>
       </footer>
     </div>
   );
