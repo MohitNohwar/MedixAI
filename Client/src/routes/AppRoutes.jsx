@@ -1,6 +1,7 @@
 // AppRoutes.jsx
 // Main app routes will go here
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "../pages/public/Home";
 import Login from "../pages/auth/Login";
 import AdminDashboard from "../pages/admin/Dashboard";
 import DoctorDashboard from "../pages/doctor/Dashboard";
@@ -21,6 +22,7 @@ const AppRoutes = () => {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/unauthorized" element={<Unauthorized />} />
 
@@ -48,18 +50,17 @@ const AppRoutes = () => {
             <Route path="/patients/:patientId/digitization/:digitizationId" element={<DigitizationPage />} />
           </Route>
         </Route>
-        <Route element={<RoleRoute allowedRoles={["admin", "doctor", "nurse"]} />}>
-  <Route
-    path="/patients/:patientId/consultations"
-    element={<ConsultationPage />}
-  />
-</Route>
 
-        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route element={<RoleRoute allowedRoles={["admin", "doctor", "nurse"]} />}>
+          <Route
+            path="/patients/:patientId/consultations"
+            element={<ConsultationPage />}
+          />
+        </Route>
+
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
-
   );
 };
 
