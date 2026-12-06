@@ -23,14 +23,6 @@ const Login = () => {
     }));
   };
 
-  const handleFillDemo = () => {
-    setError("");
-    setFormData({
-      email: "nurse@medix.com",
-      password: "123456",
-    });
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -194,14 +186,6 @@ const Login = () => {
                 className={styles.submitButton}
               >
                 {submitting ? "Signing in..." : "Access Workspace"}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleFillDemo}
-                className={styles.demoButton}
-              >
-                Fill Demo Credentials
               </button>
             </form>
 
