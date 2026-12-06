@@ -23,21 +23,21 @@
 }
 
 [data-theme="dark"] {
-  --bg-0: #0f1b2b;
-  --bg-1: #16263c;
-  --surface: #1b2e47;
-  --surface-soft: #223953;
-  --surface-glass: rgba(24, 40, 61, 0.82);
-  --text-1: #e9f1ff;
-  --text-2: #abc0dd;
-  --brand: #74a8dd;
-  --brand-strong: #95c0eb;
+  --bg-0: #090a0d;
+  --bg-1: #111318;
+  --surface: #14171f;
+  --surface-soft: #1c202b;
+  --surface-glass: rgba(20, 23, 31, 0.84);
+  --text-1: #f4f6f9;
+  --text-2: #9ca3af;
+  --brand: #e2e8f0;
+  --brand-strong: #ffffff;
   --success: #61c39e;
   --danger: #e38ea0;
   --warning: #e0bc7e;
-  --line: rgba(168, 193, 224, 0.2);
-  --shadow-soft: 0 14px 34px rgba(0, 0, 0, 0.32);
-  --shadow-strong: 0 24px 68px rgba(0, 0, 0, 0.45);
+  --line: rgba(255, 255, 255, 0.12);
+  --shadow-soft: 0 14px 34px rgba(0, 0, 0, 0.45);
+  --shadow-strong: 0 24px 68px rgba(0, 0, 0, 0.65);
 }
 
 * {
@@ -56,8 +56,8 @@ body {
   font-family: var(--font-ui);
   color: var(--text-1);
   background:
-    radial-gradient(circle at 0% 0%, rgba(80, 124, 173, 0.12), transparent 32%),
-    radial-gradient(circle at 100% 100%, rgba(80, 124, 173, 0.08), transparent 32%),
+    radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.04), transparent 32%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.03), transparent 32%),
     linear-gradient(160deg, var(--bg-0), var(--bg-1));
   transition: background-color 0.25s ease, color 0.25s ease;
 }
