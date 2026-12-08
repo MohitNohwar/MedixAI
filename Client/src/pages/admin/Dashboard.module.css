@@ -11,7 +11,7 @@
   padding: 1.4rem;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: linear-gradient(140deg, rgba(83, 129, 181, 0.18), transparent 55%), var(--surface-glass);
+  background: var(--surface);
   box-shadow: var(--shadow-soft);
 }
 
@@ -35,7 +35,7 @@
 .sectionCard {
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: var(--surface-glass);
+  background: var(--surface);
   box-shadow: var(--shadow-soft);
   padding: 1.15rem;
 }
