@@ -11,7 +11,7 @@
   padding: 1.4rem;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: linear-gradient(125deg, rgba(70, 111, 157, 0.12), transparent 52%), var(--surface-glass);
+  background: var(--surface);
   box-shadow: var(--shadow-soft);
 }
 
@@ -51,7 +51,7 @@
   padding: 1rem 1.05rem;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: var(--surface-glass);
+  background: var(--surface);
 }
 
 .metaLabel {
@@ -98,8 +98,9 @@
 
 .actionCta {
   border-radius: 999px;
-  background: color-mix(in srgb, var(--brand), transparent 84%);
-  color: var(--brand-strong);
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--text-1);
   font-weight: 700;
   padding: 0.38rem 0.72rem;
   white-space: nowrap;
