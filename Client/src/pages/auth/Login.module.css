@@ -264,134 +264,120 @@
   color: #737373;
 }
 
-/* Dark Mode: Clinical Slate & Teal */
+/* Dark Mode: Neutral Black & White matching Landing Page */
 :global([data-theme="dark"]) .page {
-  background: #0b1120;
-  color: #f8fafc;
+  background: #0a0a0a;
+  color: #fafafa;
 }
 
 :global([data-theme="dark"]) .showcasePanel {
-  background: #0b1120;
-  border-right-color: #1e293b;
+  background: #0a0a0a;
+  border-right-color: #262626;
 }
 
 :global([data-theme="dark"]) .tealGlow {
-  display: block;
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(13, 148, 136, 0.22) 0%,
-    rgba(20, 184, 166, 0.06) 45%,
-    transparent 72%
-  );
-  top: -120px;
-  left: -100px;
-  pointer-events: none;
+  display: none;
 }
 
 :global([data-theme="dark"]) .eyebrow {
-  color: #14b8a6;
-  background: rgba(20, 184, 166, 0.12);
-  border-color: rgba(20, 184, 166, 0.28);
+  color: #a3a3a3;
+  background: #121212;
+  border-color: #2e2e2e;
 }
 
 :global([data-theme="dark"]) .eyebrowDot {
-  background: #14b8a6;
+  background: #fafafa;
 }
 
 :global([data-theme="dark"]) .headline {
-  color: #f8fafc;
+  color: #fafafa;
 }
 
 :global([data-theme="dark"]) .subDescription {
-  color: #94a3b8;
+  color: #a3a3a3;
 }
 
 :global([data-theme="dark"]) .glassCard {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(12px);
-  border-color: rgba(51, 65, 85, 0.75);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  background: #121212;
+  border-color: #262626;
+  box-shadow: none;
 }
 
 :global([data-theme="dark"]) .featureItem {
-  color: #94a3b8;
+  color: #a3a3a3;
 }
 
 :global([data-theme="dark"]) .featureItem strong {
-  color: #f8fafc;
+  color: #fafafa;
 }
 
 :global([data-theme="dark"]) .featureIcon {
-  color: #14b8a6;
-  background: rgba(20, 184, 166, 0.12);
-  border-color: rgba(20, 184, 166, 0.25);
+  color: #fafafa;
+  background: #1a1a1a;
+  border-color: #262626;
 }
 
 :global([data-theme="dark"]) .formPanel {
-  background: #0f172a;
+  background: #0f0f0f;
 }
 
 :global([data-theme="dark"]) .formHeader h2 {
-  color: #f8fafc;
+  color: #fafafa;
 }
 
 :global([data-theme="dark"]) .formHeader p {
-  color: #94a3b8;
+  color: #a3a3a3;
 }
 
 :global([data-theme="dark"]) .field label {
-  color: #cbd5e1;
+  color: #d4d4d4;
 }
 
 :global([data-theme="dark"]) .input {
-  border-color: #334155;
-  background: #1e293b;
-  color: #f8fafc;
+  border-color: #262626;
+  background: #171717;
+  color: #fafafa;
 }
 
 :global([data-theme="dark"]) .input::placeholder {
-  color: #64748b;
+  color: #737373;
 }
 
 :global([data-theme="dark"]) .input:focus {
-  border-color: #14b8a6;
-  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+  border-color: #fafafa;
+  box-shadow: 0 0 0 3px rgba(250, 250, 250, 0.14);
 }
 
 :global([data-theme="dark"]) .togglePassword {
-  color: #94a3b8;
+  color: #a3a3a3;
 }
 
 :global([data-theme="dark"]) .togglePassword:hover {
-  color: #f8fafc;
+  color: #fafafa;
 }
 
 :global([data-theme="dark"]) .togglePassword:focus-visible {
-  outline-color: #14b8a6;
+  outline-color: #fafafa;
 }
 
 :global([data-theme="dark"]) .error {
-  color: #fda4af;
-  background: rgba(225, 29, 72, 0.12);
-  border-color: rgba(225, 29, 72, 0.35);
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
 }
 
 :global([data-theme="dark"]) .submitButton {
-  color: #042f2e;
-  background: #14b8a6;
+  color: #0a0a0a;
+  background: #fafafa;
 }
 
 :global([data-theme="dark"]) .submitButton:hover:not(:disabled) {
-  background: #0d9488;
-  color: #f8fafc;
+  background: #e5e5e5;
+  color: #0a0a0a;
 }
 
 :global([data-theme="dark"]) .footerNote {
-  color: #64748b;
+  color: #737373;
 }
 
 @media (max-width: 1023px) {
