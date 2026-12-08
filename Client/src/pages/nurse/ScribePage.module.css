@@ -3,15 +3,16 @@
   flex-direction: column;
   align-items: center;
   padding: 2rem;
-  font-family: 'Roboto', sans-serif;
-  background-color: #f4f7f9;
+  background-color: var(--bg-0);
+  color: var(--text-1);
   min-height: 100vh;
 }
 
 .scribeContainer {
-  background-color: #ffffff;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-soft);
   padding: 2rem;
   width: 100%;
   max-width: 800px;
@@ -22,14 +23,14 @@
 
 .scribeHeader {
   text-align: center;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--line);
   padding-bottom: 1.5rem;
   margin-bottom: 1rem;
 }
 
 .scribeHeader h1 {
-  font-size: 2.5rem;
-  color: #1a73e8;
+  font-size: 2.2rem;
+  color: var(--text-1);
   margin: 0;
 }
 
@@ -38,35 +39,36 @@
 }
 
 .patientInfo h2 {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   margin: 0;
-  color: #333;
+  color: var(--text-1);
 }
 
 .patientInfo p {
-  color: #666;
+  color: var(--text-2);
   margin: 0.25rem 0 0;
 }
 
 .scribeSection {
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   padding: 1.5rem;
-  background-color: #fafafa;
+  background-color: var(--surface-soft);
 }
 
 .scribeSection h3 {
-  font-size: 1.5rem;
-  color: #1a73e8;
+  font-size: 1.3rem;
+  color: var(--text-1);
   margin-top: 0;
   margin-bottom: 1rem;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--line);
   padding-bottom: 0.5rem;
 }
 
 .errorMessage {
-  background-color: #f8d7da;
-  color: #721c24;
+  background-color: color-mix(in srgb, var(--danger), transparent 88%);
+  border: 1px solid color-mix(in srgb, var(--danger), transparent 68%);
+  color: var(--danger);
   padding: 1rem;
   border-radius: 8px;
   text-align: center;
@@ -74,7 +76,7 @@
 }
 
 .hint {
-  color: #6c757d;
+  color: var(--text-2);
   font-size: 0.9rem;
   text-align: center;
 }
@@ -89,57 +91,58 @@
 .btn {
   padding: 0.75rem 1.5rem;
   border: none;
-  border-radius: 25px;
-  font-size: 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
   cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: 500;
+  transition: all 0.2s ease;
+  font-weight: 600;
 }
 
 .btnPrimary {
-  background-color: #1a73e8;
-  color: white;
+  background-color: var(--brand);
+  color: var(--button-text);
 }
 
-.btnPrimary:hover {
-  background-color: #155ab6;
+.btnPrimary:hover:not(:disabled) {
+  background-color: var(--brand-strong);
 }
 
 .btnPrimary:disabled {
-  background-color: #a0c3ed;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 .btnDanger {
-  background-color: #dc3545;
-  color: white;
+  background-color: #bf4d63;
+  color: #ffffff;
 }
 
 .btnDanger:hover {
-  background-color: #c82333;
+  background-color: #a13a4f;
 }
 
 .btnSuccess {
-  background-color: #28a745;
-  color: white;
+  background-color: #1f9d73;
+  color: #ffffff;
 }
 
 .btnSuccess:hover {
-  background-color: #218838;
+  background-color: #177d5b;
 }
 
 .btnSecondary {
-  background-color: #6c757d;
-  color: white;
+  background-color: var(--surface);
+  color: var(--text-1);
+  border: 1px solid var(--line);
 }
 
 .btnSecondary:hover {
-  background-color: #5a6268;
+  background-color: var(--surface-soft);
 }
 
 .recordingIndicator {
-  color: #dc3545;
-  font-weight: bold;
+  color: var(--danger);
+  font-weight: 700;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -148,8 +151,8 @@
 .divider {
   text-align: center;
   margin: 1.5rem 0;
-  color: #6c757d;
-  font-weight: bold;
+  color: var(--text-2);
+  font-weight: 700;
 }
 
 .fileUpload {
@@ -160,21 +163,22 @@
 }
 
 .fileUpload label {
-  font-weight: 500;
-  color: #333;
-  background-color: #e9ecef;
+  font-weight: 600;
+  color: var(--text-1);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
   padding: 0.5rem 1rem;
-  border-radius: 15px;
+  border-radius: 10px;
 }
 
 .transcriptContent {
-  background-color: #fff;
-  border: 1px solid #ddd;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 1rem;
   min-height: 100px;
   line-height: 1.6;
-  color: #333;
+  color: var(--text-1);
 }
 
 .soapNotes {
@@ -184,14 +188,14 @@
 }
 
 .soapItem {
-  background-color: #fff;
+  background-color: var(--surface);
   border-radius: 8px;
   padding: 1rem;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--line);
 }
 
 .soapItem h4 {
-  color: #1a73e8;
+  color: var(--text-1);
   margin-top: 0;
   margin-bottom: 0.5rem;
 }
@@ -199,6 +203,7 @@
 .soapItem p {
   margin: 0;
   line-height: 1.6;
+  color: var(--text-2);
 }
 
 .processingIndicator {
@@ -207,16 +212,16 @@
   justify-content: center;
   gap: 1rem;
   padding: 2rem;
-  font-size: 1.2rem;
-  color: #333;
+  font-size: 1.1rem;
+  color: var(--text-1);
 }
 
 .spinner {
-  border: 4px solid rgba(0, 0, 0, 0.1);
+  border: 4px solid var(--line);
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border-left-color: #1a73e8;
+  border-left-color: var(--brand);
   animation: spin 1s ease infinite;
 }
 
@@ -238,7 +243,7 @@
 }
 
 .statusSent {
-  color: #28a745;
-  font-weight: bold;
-  font-size: 1.2rem;
+  color: var(--success);
+  font-weight: 700;
+  font-size: 1.1rem;
 }
