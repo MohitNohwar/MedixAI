@@ -11,7 +11,7 @@
   padding: 1.2rem;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: linear-gradient(130deg, rgba(69, 114, 162, 0.14), transparent 52%), var(--surface-glass);
+  background: var(--surface);
   box-shadow: var(--shadow-soft);
 }
 
@@ -24,7 +24,7 @@
   padding: 1rem;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: var(--surface-glass);
+  background: var(--surface);
 }
 
 .searchInput {
@@ -38,13 +38,13 @@
 }
 
 .searchInput:focus {
-  border-color: color-mix(in srgb, var(--brand), transparent 42%);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand), transparent 78%);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand), transparent 82%);
 }
 
 .detailsLink {
   text-decoration: none;
-  color: var(--brand-strong);
+  color: var(--text-1);
   font-weight: 700;
 }
 
@@ -56,7 +56,7 @@
 .loadingPanel {
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: var(--surface-glass);
+  background: var(--surface);
   padding: 1.2rem;
 }
 
