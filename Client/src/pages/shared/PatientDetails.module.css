@@ -1,5 +1,8 @@
 .container {
   padding: 2rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  color: var(--text-1);
 }
 
 .header {
@@ -14,26 +17,60 @@
 
 .detailsCard,
 .actionsCard {
-  background-color: #f7fafc;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
   padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
 }
 
 .detailsCard h2,
 .actionsCard h2 {
   margin-top: 0;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--line);
   padding-bottom: 0.5rem;
   margin-bottom: 1rem;
+  color: var(--text-1);
 }
 
 .detailItem {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-2);
 }
 
 .detailItem strong {
   margin-right: 0.5rem;
+  color: var(--text-1);
+}
+
+.detailItem input {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--text-1);
+  outline: none;
+}
+
+.detailItem input:focus {
+  border-color: var(--brand);
+}
+
+.detailsCard button[type="submit"] {
+  margin-top: 0.75rem;
+  padding: 0.72rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--brand);
+  color: var(--button-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.detailsCard button[type="submit"]:hover {
+  background-color: var(--brand-strong);
 }
 
 .actionButtons {
@@ -45,19 +82,30 @@
 .actionButton {
   padding: 0.75rem 1.5rem;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
   text-align: center;
   text-decoration: none;
-  color: white;
+  font-weight: 600;
 }
 
 .scribeButton {
-  background-color: #4299e1;
+  background-color: var(--brand);
+  color: var(--button-text);
+}
+
+.scribeButton:hover {
+  background-color: var(--brand-strong);
 }
 
 .digitizeButton {
-  background-color: #48bb78;
+  background-color: var(--surface-soft);
+  color: var(--text-1);
+  border: 1px solid var(--line);
+}
+
+.digitizeButton:hover {
+  border-color: var(--brand);
 }
 
 @media (max-width: 768px) {
