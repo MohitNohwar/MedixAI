@@ -17,10 +17,10 @@
 .navInner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0.95rem 1.5rem;
-  display: flex;
+  padding: 0.95rem 4.25rem 0.95rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
 }
 
@@ -413,11 +413,13 @@
 
 @media (max-width: 640px) {
   .navInner {
-    padding: 0.85rem 1rem;
+    padding: 0.85rem 4rem 0.85rem 1rem;
+    grid-template-columns: auto 1fr;
   }
 
   .navLinks {
-    gap: 1rem;
+    justify-content: center;
+    gap: 0.85rem;
   }
 
   .hero {
