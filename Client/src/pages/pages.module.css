@@ -1,82 +1,202 @@
-:root, [data-theme="light"] {
-  --background-primary: #f0f2f5;
-  --background-secondary: #ffffff;
-  --text-primary: #1a202c;
-  --text-secondary: #4a5568;
-  --primary-color: #4299e1;
-  --primary-hover: #3182ce;
-  --card-background: #ffffff;
-  --border-color: #e2e8f0;
+:root,
+[data-theme="light"] {
+  --background-primary: #ffffff;
+  --background-secondary: #fafafa;
+  --text-primary: #111111;
+  --text-secondary: #525252;
+  --primary-color: #111111;
+  --primary-hover: #262626;
+  --primary-text: #ffffff;
+  --card-background: #fafafa;
+  --border-color: #e5e5e5;
 }
 
 [data-theme="dark"] {
-  --background-primary: #1a202c;
-  --background-secondary: #2d3748;
-  --text-primary: #f7fafc;
-  --text-secondary: #a0aec0;
-  --primary-color: #63b3ed;
-  --primary-hover: #4299e1;
-  --card-background: #2d3748;
-  --border-color: #4a5568;
+  --background-primary: #0a0a0a;
+  --background-secondary: #121212;
+  --text-primary: #fafafa;
+  --text-secondary: #a3a3a3;
+  --primary-color: #fafafa;
+  --primary-hover: #e5e5e5;
+  --primary-text: #0a0a0a;
+  --card-background: #121212;
+  --border-color: #262626;
 }
 
 body {
   background-color: var(--background-primary);
   color: var(--text-primary);
-  font-family: sans-serif;
   margin: 0;
   transition: background-color 0.3s, color 0.3s;
+}
+
+.reviewQueuePage,
+.digitizationPage {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: 100vh;
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+}
+
+.reviewHeader,
+.digitizationHeader {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.pendingCount {
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-background);
+  color: var(--text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab.active {
+  background-color: var(--primary-color);
+  color: var(--primary-text);
+  border-color: var(--primary-color);
+}
+
+.recordsList,
+.digitizationContainer {
+  display: grid;
+  gap: 1rem;
+}
+
+.recordCard,
+.digitizationSection,
+.emptyState {
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.recordHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.recordHeader span,
+.patientInfo p,
+.hint,
+.fileName {
+  color: var(--text-secondary);
+}
+
+.recordActions,
+.actionButtons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.textContent,
+.summaryContent {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.uploadArea {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.processingOverlay {
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-background);
+  color: var(--text-primary);
 }
 
 .btn {
   padding: 10px 15px;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
   font-weight: 600;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .btnPrimary {
   background-color: var(--primary-color);
-  color: white;
+  color: var(--primary-text);
 }
 
-.btnPrimary:hover {
+.btnPrimary:hover:not(:disabled) {
   background-color: var(--primary-hover);
 }
 
 .btnSuccess {
-  background-color: #48bb78;
-  color: white;
+  background-color: #1f9d73;
+  color: #ffffff;
 }
 
-.btnSuccess:hover {
-  background-color: #38a169;
+.btnSuccess:hover:not(:disabled) {
+  background-color: #177d5b;
 }
 
 .btnDanger {
-  background-color: #f56565;
-  color: white;
+  background-color: #bf4d63;
+  color: #ffffff;
 }
 
-.btnDanger:hover {
-  background-color: #e53e3e;
+.btnDanger:hover:not(:disabled) {
+  background-color: #a13a4f;
 }
 
 .loading {
   padding: 30px;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
 }
 
 .errorMessage {
   padding: 1rem;
   margin-bottom: 1rem;
-  border-radius: 5px;
-  background-color: #fed7d7;
-  color: #c53030;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, var(--danger, #bf4d63), transparent 88%);
+  border: 1px solid color-mix(in srgb, var(--danger, #bf4d63), transparent 68%);
+  color: var(--danger, #bf4d63);
 }
 
 @media (max-width: 640px) {
@@ -96,4 +216,3 @@ body {
     text-align: center;
   }
 }
-
