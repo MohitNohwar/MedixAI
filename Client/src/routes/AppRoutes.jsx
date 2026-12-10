@@ -17,10 +17,12 @@ import ConsultationPage from "../pages/shared/ConsultationPage";
 import ScribePage from "../pages/nurse/ScribePage";
 import DigitizationPage from "../pages/nurse/DigitizationPage";
 import ReviewQueue from "../pages/doctor/ReviewQueue";
+import BackButton from "../components/BackButton";
 
 const AppRoutes = () => {
   return (
     <BrowserRouter>
+      <BackButton />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
